@@ -18,9 +18,9 @@ const MONGO_URI = process.env.MONGO_URI;
 // JSON डेटा को पार्स करने के लिए
 app.use(express.json());
 
-// CORS मिडलवेयर जोड़ें (फ्रंटएंड को डेटा एक्सेस करने की अनुमति देने के लिए)
+// ✅ CORS मिडलवेयर जोड़ें (Render frontend की अनुमति)
 app.use(cors({
-    origin: 'http://localhost:5173', // Vite का डिफ़ॉल्ट पोर्ट
+    origin: ['http://localhost:5173', 'https://gym-web-frontend.onrender.com'], // दोनों frontend origin
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
 }));
 
@@ -33,7 +33,6 @@ const connectDB = async () => {
         console.log('✅ MongoDB successfully connected!');
     } catch (error) {
         console.error('❌ MongoDB connection failed:', error.message);
-        // विफलता पर प्रक्रिया को बाहर निकालें
         process.exit(1); 
     }
 };
@@ -55,17 +54,18 @@ const memberRoutes = require('./routes/memberRoutes');
 const attendanceRoutes = require('./routes/attendanceRoutes'); 
 const paymentRoutes = require('./routes/paymentRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
-const reportRoutes = require('./routes/reportRoutes'); // ✅ नया रिपोर्ट रूट
+const reportRoutes = require('./routes/reportRoutes'); 
 const authRoutes = require('./routes/authRoutes');
+
 // ----------------------------------------------------
-// 4. API रूटिंग (Routes) को जोड़ना - सभी मॉड्यूल को जोड़ें!
+// 4. API रूटिंग (Routes)
 // ----------------------------------------------------
 app.use('/api/members', memberRoutes);
-app.use('/api/attendance', attendanceRoutes); // उपस्थिति रूट
-app.use('/api/payments', paymentRoutes);     // भुगतान रूट
-app.use('/api/dashboard', dashboardRoutes);   // डैशबोर्ड/एनालिटिक्स रूट
-app.use('/api/reports', reportRoutes);        // ✅ मासिक रिपोर्ट रूट
-app.use('/api/auth', authRoutes); // add this
+app.use('/api/attendance', attendanceRoutes);
+app.use('/api/payments', paymentRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/auth', authRoutes);
 
 // ----------------------------------------------------
 // 5. सर्वर शुरू करना
